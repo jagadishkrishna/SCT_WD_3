@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Tic&nbsp;Tac&nbsp;Toe — Glass Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-grid"></div>
+
+  <main class="arena">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">#</span>
+        <h1>TIC<span class="brand-accent">TAC</span>TOE</h1>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Game mode">
+        <button class="mode-btn active" data-mode="pvp" role="tab" aria-selected="true">
+          <span class="mode-icon">⚔</span> Player vs Player
+        </button>
+        <button class="mode-btn" data-mode="pvc" role="tab" aria-selected="false">
+          <span class="mode-icon">⚙</span> Player vs Computer
+        </button>
+      </div>
+
+      <div class="difficulty-wrap" id="difficultyWrap" hidden>
+        <label for="difficulty">Computer skill</label>
+        <select id="difficulty">
+          <option value="easy">Rookie</option>
+          <option value="medium">Sharp</option>
+          <option value="hard" selected>Unbeatable</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-card score-x active" id="scoreCardX">
+        <div class="score-symbol sym-x">X</div>
+        <div class="score-info">
+          <span class="score-label" id="labelX">Player X</span>
+          <span class="score-value" id="scoreX">0</span>
+        </div>
+      </div>
+
+      <div class="turn-indicator" id="turnIndicator">
+        <div class="turn-pulse"></div>
+        <span id="turnText">X's turn</span>
+      </div>
+
+      <div class="score-card score-o" id="scoreCardO">
+        <div class="score-symbol sym-o">O</div>
+        <div class="score-info">
+          <span class="score-label" id="labelO">Player O</span>
+          <span class="score-value" id="scoreO">0</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="board-wrap">
+      <div class="board" id="board">
+        <button class="cell" data-index="0" aria-label="cell 1"></button>
+        <button class="cell" data-index="1" aria-label="cell 2"></button>
+        <button class="cell" data-index="2" aria-label="cell 3"></button>
+        <button class="cell" data-index="3" aria-label="cell 4"></button>
+        <button class="cell" data-index="4" aria-label="cell 5"></button>
+        <button class="cell" data-index="5" aria-label="cell 6"></button>
+        <button class="cell" data-index="6" aria-label="cell 7"></button>
+        <button class="cell" data-index="7" aria-label="cell 8"></button>
+        <button class="cell" data-index="8" aria-label="cell 9"></button>
+        <svg class="win-line" id="winLine" viewBox="0 0 300 300" preserveAspectRatio="none">
+          <line id="winLineEl" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="draw-count">
+      Draws <span id="scoreDraw">0</span>
+    </div>
+
+    <footer class="controls">
+      <button class="btn btn-ghost" id="restartBtn">
+        <span class="btn-icon">↻</span> Restart Round
+      </button>
+      <button class="btn btn-danger" id="resetBtn">
+        <span class="btn-icon">⨯</span> Reset Scores
+      </button>
+    </footer>
+
+  </main>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="result-symbol" id="resultSymbol">X</div>
+      <h2 class="result-title" id="resultTitle">X Wins!</h2>
+      <p class="result-sub" id="resultSub">Three in a row, clean sweep.</p>
+      <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
